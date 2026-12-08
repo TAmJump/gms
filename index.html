@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f6f6f6; --accent:#ff500b;
+  --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f6f6f6; --accent:#ff500b; --ink:#111111;
   --en:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
   --side:max(20px,4vw);
@@ -29,7 +29,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 var(--jp);-webk
 a{color:inherit}
 .inner{max-width:1200px;margin:0 auto;padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px))}
 /* header */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:var(--accent);border-bottom:1px solid rgba(17,17,17,.14)}
+header .logo small{color:rgba(17,17,17,.7)}
+header nav a::after{background:var(--ink)}
 header .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{font-family:var(--en);font-weight:800;font-size:24px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:baseline;gap:10px}
 .logo small{font-family:var(--jp);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.04em}
@@ -37,23 +39,33 @@ nav{display:flex;gap:28px}
 nav a{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.12em;text-decoration:none;position:relative;padding:4px 0}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--accent);transition:right .25s}
 nav a:hover::after,nav a:focus-visible::after{right:0}
-/* hero */
-.hero{padding-block:clamp(72px,12vw,150px) clamp(56px,8vw,110px);border-bottom:1px solid var(--line)}
-.hero h1{margin:0;font-family:var(--en);font-weight:800;font-size:clamp(60px,14vw,180px);line-height:.92;letter-spacing:-.02em}
-.hero .ecg{display:block;width:100%;height:auto;margin:clamp(20px,3vw,36px) 0 0;color:var(--accent)}
-.hero .tag{margin:clamp(18px,2.5vw,28px) 0 0;font-family:var(--en);font-weight:800;font-size:clamp(22px,3.2vw,40px);line-height:1.05;letter-spacing:.01em}
-.hero .tag b{color:var(--accent)}
-/* fields */
-.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
-.fields figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
-.fields img{width:100%;max-width:220px;height:clamp(90px,14vw,170px);object-fit:contain}
-.fields figcaption{font-family:var(--en);font-weight:800;font-size:clamp(14px,1.8vw,22px);letter-spacing:.06em;text-align:center}
-.fields figcaption span{display:block;font-family:var(--jp);font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:4px}
-.hero h1 span{color:var(--accent)}
-.hero .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:clamp(28px,4vw,48px);align-items:end}
-.hero .lead p{margin:0}
-.hero .name{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:.04em}
-.hero .desc{color:var(--muted);font-size:15px}
+/* hero（名刺の裏面） */
+.hero{position:relative;overflow:hidden;background:var(--accent);color:var(--ink);min-height:calc(100svh - 64px);padding-block:clamp(48px,7vw,96px) clamp(36px,5vw,64px);display:flex;align-items:center}
+.hero .inner{position:relative;z-index:1;width:100%}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 48px}
+.hero h1{margin:0;font-family:var(--en);font-weight:800;font-size:clamp(52px,9vw,128px);line-height:.9;letter-spacing:-.02em}
+.hero .icons{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(16px,3vw,44px);margin:0;padding:0;list-style:none}
+.hero .icons li{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero .icons img{height:clamp(58px,7.5vw,104px);width:auto}
+.hero .icons b{font-family:var(--en);font-weight:800;font-size:clamp(11px,1.15vw,16px);letter-spacing:.06em}
+.hero .ecg{display:block;width:calc(100% + 2*var(--side));margin:clamp(28px,4vw,52px) calc(-1*var(--side)) 0;height:auto;color:var(--ink)}
+.hero .tag{margin:clamp(22px,3vw,40px) 0 0;font-family:var(--en);font-weight:800;line-height:.88;letter-spacing:-.01em}
+.hero .tag span{display:block;font-size:clamp(40px,7vw,104px)}
+.hero .tag .big{font-size:clamp(96px,16vw,236px);line-height:.82;letter-spacing:-.03em}
+.hero .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:clamp(28px,4vw,52px);font-family:var(--en);font-weight:700;font-size:clamp(13px,1.3vw,17px);letter-spacing:.5em}
+.hero .base small{font:inherit;letter-spacing:.16em;font-size:.82em}
+.map{position:absolute;z-index:0;right:-4%;bottom:6%;width:min(1180px,78%);aspect-ratio:1000/470;pointer-events:none}
+.map img{display:block;width:100%;height:100%;opacity:.16}
+.pin{position:absolute;transform:translate(-50%,-50%)}
+.pin i{display:block;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 0 rgba(17,17,17,.45);animation:ping 2.4s infinite}
+.pin b{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.2em}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(17,17,17,.45)}80%,100%{box-shadow:0 0 0 22px rgba(17,17,17,0)}}
+/* intro */
+.intro{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
+.intro .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.intro .lead p{margin:0}
+.intro .name{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:.04em}
+.intro .desc{color:var(--muted);font-size:15px}
 /* sections */
 section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(--line)}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 64px;margin-bottom:clamp(36px,5vw,56px)}
@@ -107,7 +119,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   dl.table div{grid-template-columns:1fr;gap:4px}
   .contact{grid-template-columns:1fr}
   .contact>div,.contact>div+div{padding:24px 0;border-left:0}
-  .hero .lead{grid-template-columns:1fr}
+  .intro .lead{grid-template-columns:1fr}
+  .hero .icons{justify-content:start}
+  .map{width:120%;right:-30%;bottom:22%}
   .re{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -133,22 +147,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <main id="top">
   <section class="hero">
+    <div class="map" aria-hidden="true"><img src="img/world.svg" alt=""><span class="pin" style="left:45.85%;top:32.46%"><i></i><b>TOKYO</b></span></div>
     <div class="inner">
-      <h1>GMS,K.K.</h1>
-      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,80 640,80 668,80 700,8 742,116 772,52 790,80 1200,80" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/></svg>
-      <p class="tag">EVERY <b>LIFE</b> MATTERS.</p>
+      <div class="top">
+        <h1>GMS,K.K.</h1>
+        <ul class="icons" aria-label="事業領域">
+          <li><img src="img/medical-k.png" alt="" width="640" height="470"><b>MEDICAL</b></li>
+          <li><img src="img/emergency-k.png" alt="" width="640" height="542"><b>EMERGENCY</b></li>
+          <li><img src="img/care-k.png" alt="" width="640" height="549"><b>CARE</b></li>
+        </ul>
+      </div>
+      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,80 640,80 668,80 700,8 742,116 772,52 790,80 1200,80" fill="none" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+      <p class="tag"><span>EVERY</span><span class="big">LIFE</span><span>MATTERS.</span></p>
+      <div class="base"><span>JAPAN</span><small>FROM TOKYO, TO THE WORLD.</small></div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="inner">
       <div class="lead">
         <p class="name">株式会社GMS</p>
         <p class="desc">医療施設・介護施設の企画運営と経営支援、病院・訪問看護の立上げと運営管理を行っています。</p>
       </div>
     </div>
   </section>
-
-  <div class="inner"><div class="fields" aria-label="事業領域">
-    <figure><img src="img/medical.png" alt="" width="640" height="470"><figcaption>MEDICAL<span>医療</span></figcaption></figure>
-    <figure><img src="img/emergency.png" alt="" width="640" height="542"><figcaption>EMERGENCY<span>救急</span></figcaption></figure>
-    <figure><img src="img/care.png" alt="" width="640" height="549"><figcaption>CARE<span>介護</span></figcaption></figure>
-  </div></div>
 
   <section class="block" id="business">
     <div class="inner">
