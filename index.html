@@ -112,6 +112,22 @@ footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
 footer .logo{font-size:20px}
 footer small{font-family:var(--en);font-size:12px;color:var(--muted);letter-spacing:.06em}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  /* network */
+.netgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fg);border-left:1px solid var(--line)}
+.netgrid>div{padding:22px 22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.netgrid small{display:block;font-family:var(--en);font-weight:700;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.netgrid b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
+.netgrid span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.75}
+.netgrid .me{background:var(--accent);color:var(--ink)}
+.netgrid .me small,.netgrid .me span{color:inherit;opacity:.82}
+.netgrid .core{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--fg);margin:-1px}
+.netgrid .core strong{font-family:var(--en);font-weight:800;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.01em;line-height:1}
+.netgrid .core em{font-style:normal;margin-top:8px;font-size:13.5px;font-weight:700}
+@media (max-width:860px){
+  .netgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .netgrid .core{grid-column:1/-1;grid-row:1;padding:28px 16px}
+}
+@media (max-width:440px){.netgrid b{font-size:15px}.netgrid>div{padding:16px 14px 18px}}
 @media (max-width:860px){
   .head{grid-template-columns:1fr}
   .biz{grid-template-columns:1fr}
@@ -125,6 +141,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .re{grid-template-columns:1fr}
 }
 @media (max-width:560px){
+  nav a[href="#network"]{display:none}
   .logo small{display:none}
   .logo{font-size:19px}
   nav{gap:16px}
@@ -139,6 +156,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <a class="logo" href="#top" aria-label="株式会社GMS トップへ">GMS,K.K.<small>株式会社GMS</small></a>
     <nav aria-label="メインメニュー">
       <a href="#business">BUSINESS</a>
+      <a href="#network">NETWORK</a>
       <a href="#company">COMPANY</a>
       <a href="#contact">CONTACT</a>
     </nav>
@@ -225,6 +243,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <li><a href="https://develop.115en.com/" target="_blank" rel="noopener"><b>開発・M&amp;A 案件サイト</b><span>掲載中の開発案件・M&amp;A案件、介護・医療施設の開発シミュレーション</span><i aria-hidden="true">&rarr;</i></a></li>
           <li><a href="https://develop.115en.com/lp-mci.html" target="_blank" rel="noopener"><b>建設コスト根拠ツール</b><span>その建築費が高いか安いか、8つの指標から確かめる</span><i aria-hidden="true">&rarr;</i></a></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="network">
+    <div class="inner">
+      <div class="head">
+        <h2>NETWORK<span class="jp">練馬区のネットワーク</span></h2>
+        <p>病院・救急、在宅診療・訪問看護、介護、身元保証・終身サポート。練馬区の中で必要な専門家へつなぐネットワークが、GMSの経営支援の土台です。</p>
+      </div>
+      <div class="netgrid">
+        <div class=""><small>HOSPITAL & EMERGENCY</small><b>病院・救急</b><span>地域の病院・救急と、入退院・搬送の情報でつながる</span></div><div class=""><small>HOME MEDICAL CARE</small><b>在宅診療・訪問看護</b><span>医療法人社団コンパス（みなし訪問看護）</span></div><div class=""><small>CARE</small><b>介護・施設</b><span>グループホーム・介護事業所の運営支援（さかえケアサービス）</span></div><div class=""><small>GOTOLIFE</small><b>身元保証・終身サポート</b><span>NPO法人 GO TO HAPPY LIFE</span></div><div class="core"><strong>NERIMA</strong><em>練馬区のネットワーク</em></div><div class="me"><small>MANAGEMENT & DX</small><b>経営支援・DX</b><span>株式会社GMS／ｍやるゼ！</span></div><div class=""><small>PROFESSIONALS</small><b>士業・後見</b><span>弁護士・司法書士・税理士・社会保険労務士</span></div><div class=""><small>LIFE & TOWN</small><b>生活・地域</b><span>住まい・ペット・雇用・地域の企業</span></div><div class=""><small>PUBLIC</small><b>行政・地域包括</b><span>制度の情報と、相談窓口との連携</span></div>
       </div>
     </div>
   </section>
