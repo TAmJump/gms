@@ -9,15 +9,18 @@
 <meta property="og:description" content="医療施設・介護施設の企画運営と経営支援、病院・訪問看護の立上げと運営管理">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gms.115en.com/">
+<meta property="og:image" content="https://gms.115en.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff500b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f6f6f6; --accent:#d4001a;
-  --en:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f6f6f6; --accent:#ff500b;
+  --en:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
   --side:max(20px,4vw);
 }
 *{box-sizing:border-box}
@@ -36,7 +39,16 @@ nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
 nav a:hover::after,nav a:focus-visible::after{right:0}
 /* hero */
 .hero{padding-block:clamp(72px,12vw,150px) clamp(56px,8vw,110px);border-bottom:1px solid var(--line)}
-.hero h1{margin:0;font-family:var(--en);font-weight:800;font-size:clamp(72px,17vw,220px);line-height:.88;letter-spacing:-.03em}
+.hero h1{margin:0;font-family:var(--en);font-weight:800;font-size:clamp(60px,14vw,180px);line-height:.92;letter-spacing:-.02em}
+.hero .ecg{display:block;width:100%;height:auto;margin:clamp(20px,3vw,36px) 0 0;color:var(--accent)}
+.hero .tag{margin:clamp(18px,2.5vw,28px) 0 0;font-family:var(--en);font-weight:800;font-size:clamp(22px,3.2vw,40px);line-height:1.05;letter-spacing:.01em}
+.hero .tag b{color:var(--accent)}
+/* fields */
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
+.fields figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.fields img{width:100%;max-width:220px;height:clamp(90px,14vw,170px);object-fit:contain}
+.fields figcaption{font-family:var(--en);font-weight:800;font-size:clamp(14px,1.8vw,22px);letter-spacing:.06em;text-align:center}
+.fields figcaption span{display:block;font-family:var(--jp);font-weight:500;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:4px}
 .hero h1 span{color:var(--accent)}
 .hero .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:clamp(28px,4vw,48px);align-items:end}
 .hero .lead p{margin:0}
@@ -100,6 +112,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 }
 @media (max-width:560px){
   .logo small{display:none}
+  .logo{font-size:19px}
   nav{gap:16px}
   nav a{font-size:12px;letter-spacing:.08em}
 }
@@ -109,7 +122,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <body>
 <header>
   <div class="inner">
-    <a class="logo" href="#top" aria-label="株式会社GMS トップへ">GMS<small>株式会社GMS</small></a>
+    <a class="logo" href="#top" aria-label="株式会社GMS トップへ">GMS,K.K.<small>株式会社GMS</small></a>
     <nav aria-label="メインメニュー">
       <a href="#business">BUSINESS</a>
       <a href="#company">COMPANY</a>
@@ -121,13 +134,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <main id="top">
   <section class="hero">
     <div class="inner">
-      <h1>GMS<span>.</span></h1>
+      <h1>GMS,K.K.</h1>
+      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,80 640,80 668,80 700,8 742,116 772,52 790,80 1200,80" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/></svg>
+      <p class="tag">EVERY <b>LIFE</b> MATTERS.</p>
       <div class="lead">
         <p class="name">株式会社GMS</p>
         <p class="desc">医療施設・介護施設の企画運営と経営支援、病院・訪問看護の立上げと運営管理を行っています。</p>
       </div>
     </div>
   </section>
+
+  <div class="inner"><div class="fields" aria-label="事業領域">
+    <figure><img src="img/medical.png" alt="" width="640" height="470"><figcaption>MEDICAL<span>医療</span></figcaption></figure>
+    <figure><img src="img/emergency.png" alt="" width="640" height="542"><figcaption>EMERGENCY<span>救急</span></figcaption></figure>
+    <figure><img src="img/care.png" alt="" width="640" height="549"><figcaption>CARE<span>介護</span></figcaption></figure>
+  </div></div>
 
   <section class="block" id="business">
     <div class="inner">
@@ -209,7 +230,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <div class="contact">
         <div>
-          <div class="tj-contact" data-project="gms" data-accent="#d4001a"></div>
+          <div class="tj-contact" data-project="gms" data-accent="#ff500b"></div>
         </div>
         <div>
           <div class="lbl">MAIL</div>
@@ -224,8 +245,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <footer>
   <div class="inner">
-    <a class="logo" href="#top">GMS</a>
-    <small>&copy; 2026 GMS Inc.</small>
+    <a class="logo" href="#top">GMS,K.K.</a>
+    <small>&copy; 2026 GMS,K.K. JAPAN</small>
   </div>
 </footer>
 <script src="https://115en.com/js/contact-form.js" defer></script>
