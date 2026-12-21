@@ -93,6 +93,15 @@ section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(-
 .re li span{grid-column:1;font-size:13.5px;color:var(--muted)}
 .re li i{grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--fg);border-radius:50%;font-style:normal;transition:background .3s,color .3s,border-color .3s}
 .re li a:hover i,.re li a:focus-visible i{background:var(--accent);border-color:var(--accent);color:#fff}
+.re ul.apps li a{grid-template-columns:56px minmax(0,1fr) auto auto;gap:4px 18px}
+.re ul.apps .app-ic{grid-column:1;grid-row:1/span 2;width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
+.re ul.apps li b{grid-column:2}
+.re ul.apps li span{grid-column:2}
+.re ul.apps .app-qr{grid-column:3;grid-row:1/span 2;margin:0;text-align:center}
+.re ul.apps .app-qr img{display:block;width:64px;height:64px;border:1px solid var(--line);border-radius:6px;padding:3px;background:#fff}
+.re ul.apps .app-qr figcaption{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.re ul.apps li i{grid-column:4}
+@media (max-width:640px){.re ul.apps .app-qr{display:none}.re ul.apps li a{grid-template-columns:56px minmax(0,1fr) auto}.re ul.apps li i{grid-column:3}}
 /* company */
 dl.table{margin:0;border-top:1px solid var(--fg)}
 dl.table div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -215,10 +224,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="re" id="products">
         <div><h3><small>PRODUCTS</small>取扱いサービス</h3>
         <p>医療・介護・動物病院の現場で使うシステムをご案内しています。</p></div>
-        <ul>
-          <li><a href="https://myaruze.115en.com/" target="_blank" rel="noopener"><b>ｍやるゼ！</b><span>医療・介護の連携アプリ。受入れ・移行、同意書の電子署名、担当者会議、オンライン通話</span><i aria-hidden="true">&rarr;</i></a></li>
-          <li><a href="https://care.115en.com/" target="_blank" rel="noopener"><b>CARE SCALE.</b><span>看護・介護・救急の観察・評価基準を参照するアプリ。記録や保存をしない現場用ツール</span><i aria-hidden="true">&rarr;</i></a></li>
-          <li><a href="https://nekopass.jp/" target="_blank" rel="noopener"><b>ネコパス</b><span>歯科医院・動物病院向けの在庫管理・発注システム（販売代理店）</span><i aria-hidden="true">&rarr;</i></a></li>
+        <ul class="apps">
+          <li><a href="https://myaruze.115en.com/" target="_blank" rel="noopener"><img class="app-ic" src="img/apps/myaruze.png" alt="" width="56" height="56" loading="lazy"><b>ｍやるゼ！</b><span>医療・介護の連携アプリ。受入れ・移行、同意書の電子署名、担当者会議、オンライン通話</span><figure class="app-qr"><img src="img/apps/qr-myaruze.svg" alt="ｍやるゼ！のQRコード" width="64" height="64" loading="lazy"><figcaption>スマホで読み取る</figcaption></figure><i aria-hidden="true">&rarr;</i></a></li>
+          <li><a href="https://care.115en.com/" target="_blank" rel="noopener"><img class="app-ic" src="img/apps/carescale.png" alt="" width="56" height="56" loading="lazy"><b>CARE SCALE.</b><span>看護・介護・救急の観察・評価基準を参照するアプリ。記録や保存をしない現場用ツール</span><figure class="app-qr"><img src="img/apps/qr-carescale.svg" alt="CARE SCALE.のQRコード" width="64" height="64" loading="lazy"><figcaption>スマホで読み取る</figcaption></figure><i aria-hidden="true">&rarr;</i></a></li>
+          <li><a href="https://nekopass.jp/" target="_blank" rel="noopener"><img class="app-ic" src="img/apps/nekopass.svg" alt="" width="56" height="56" loading="lazy"><b>ネコパス</b><span>歯科医院・動物病院向けの在庫管理・発注システム（販売代理店）</span><figure class="app-qr"><img src="img/apps/qr-nekopass.svg" alt="ネコパスのQRコード" width="64" height="64" loading="lazy"><figcaption>スマホで読み取る</figcaption></figure><i aria-hidden="true">&rarr;</i></a></li>
         </ul>
       </div>
       <div class="re" id="realestate">
